@@ -1,0 +1,20 @@
+select
+employee_id:: number(10,0) as EmployeeID, 
+last_name::varchar(40) as LastName, 
+first_name::varchar(20) as FirstName, 
+title::varchar(60) as Title, 
+title_of_courtesy::varchar(50) as TitleOfCourtesy, 
+birth_date::timestamp_ntz as BirthDate, 
+hire_date::timestamp_ntz as HireDate,
+address::varchar(120) as Address,
+city:: varchar(30)    as City, 
+region::varchar(30) as Region,
+postal_code:: varchar(20)as PostalCode,
+country:: varchar(30)as Country,
+home_phone:: varchar(48) as HomePhone,
+extension:: varchar(8)as Extension,
+photo:: binary         as Photo,
+notes:: varchar        as Notes,
+reports_to:: number(10,0) as ReportsTo,
+photo_path:: varchar(510) as PhotoPath
+from {{ ref('int_employee') }}

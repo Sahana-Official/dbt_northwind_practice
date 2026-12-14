@@ -1,0 +1,18 @@
+version: 2
+
+sources:
+  - name: northwind
+    database: NORTHWIND_DB
+    schema: raw
+    tables:
+      - name: customerdemographics
+      - name: customercustomerdemo
+      - name: customers
+      - name: employeeterritory
+      - name: employee
+      - name: region
+      - name: territory
+      - name: category
+      - name: products
+      - name: orders
+      - name: orderdetails

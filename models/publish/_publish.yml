@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: dim_customers
+    columns:
+      - name: CustomerID
+        data_tests:
+          - unique
+          - not_null
+      - name: CompanyName
+        data_tests:
+          - not_null
+
+  - name: dim_employee
+    columns:
+      - name: EmployeeID
+        data_tests:
+          - unique
+          - not_null
+      - name: LastName
+        data_tests:
+          - not_null
+      - name: FirstName
+        data_tests:
+          - not_null
+      - name: ReportsTo
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_employee')
+                field: EmployeeID
+
+                
