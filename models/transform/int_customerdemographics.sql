@@ -1,5 +1,4 @@
 with staged as (
-
     select *
      from {{ ref('stg_northwind__customerdemographics') }}
 
