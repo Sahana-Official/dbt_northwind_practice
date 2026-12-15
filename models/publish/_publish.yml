@@ -1,6 +1,30 @@
 version: 2
 
 models:
+  - name: dim_customerdemographics
+    columns:
+      - name: CustomerTypeID
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_customercustomerdemo
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [CustomerID, CustomerTypeID]
+    columns:
+      - name: CustomerID
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: CustomerID
+      - name: CustomerTypeID
+        data_tests:
+          - not_null
+
   - name: dim_customers
     columns:
       - name: CustomerID
@@ -10,6 +34,27 @@ models:
       - name: CompanyName
         data_tests:
           - not_null
+
+  - name: dim_employeeterritory
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [EmployeeID, TerritoryID]
+    columns:
+      - name: EmployeeID
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_employee')
+                field: EmployeeID
+      - name: TerritoryID
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_territory')
+                field: TerritoryID
 
   - name: dim_employee
     columns:
@@ -30,4 +75,100 @@ models:
                 to: ref('dim_employee')
                 field: EmployeeID
 
-                
+  - name: dim_region
+    columns:
+      - name: RegionID
+        data_tests:
+          - unique
+          - not_null
+      - name: RegionDescription
+        data_tests:
+          - not_null
+
+  - name: dim_territory
+    columns:
+      - name: TerritoryID
+        data_tests:
+          - unique
+          - not_null
+      - name: TerritoryDescription
+        data_tests:
+          - not_null
+
+  - name: dim_category
+    columns:
+      - name: CategoryID
+        data_tests:
+          - unique
+          - not_null
+      - name: CategoryName
+        data_tests:
+          - not_null
+
+  - name: dim_products
+    columns:
+      - name: ProductID
+        data_tests:
+          - unique
+          - not_null
+      - name: ProductName
+        data_tests:
+          - not_null
+      - name: CategoryID
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_category')
+                field: CategoryID
+      - name: Discontinued
+        data_tests:
+          - not_null
+
+  - name: fact_orders
+    columns:
+      - name: OrderID
+        data_tests:
+          - unique
+          - not_null
+      - name: CustomerID
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: CustomerID
+      - name: EmployeeID
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_employee')
+                field: EmployeeID
+
+  - name: fact_orderdetails
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [OrderID, ProductID]
+    columns:
+      - name: OrderID
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fact_orders')
+                field: OrderID
+      - name: ProductID
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_products')
+                field: ProductID
+      - name: UnitPrice
+        data_tests:
+          - not_null
+      - name: Quantity
+        data_tests:
+          - not_null
+      - name: Discount
+        data_tests:
+          - not_null
